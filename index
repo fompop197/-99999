@@ -1,1 +1,1836 @@
 
+<!doctype html>
+<html lang="th">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมภพพืชผล - ระบบจัดการรับซื้อไม้เบญจพรณ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .menu-item.active {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+        }
+        .menu-item.active .font-medium,
+        .menu-item.active .text-sm {
+            color: white;
+        }
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+        .menu-item:hover {
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            .md\\:grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+            .md\\:grid-cols-3 {
+                grid-template-columns: 1fr;
+            }
+            .md\\:grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+            .text-2xl {
+                font-size: 1.5rem;
+            }
+            .p-6 {
+                padding: 1rem;
+            }
+            .space-y-4 > * + * {
+                margin-top: 0.75rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text-xl {
+                font-size: 1.125rem;
+            }
+            .p-4 {
+                padding: 0.75rem;
+            }
+            .gap-4 {
+                gap: 0.5rem;
+            }
+            .px-3 {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+            .py-1 {
+                padding-top: 0.25rem;
+                padding-bottom: 0.25rem;
+            }
+        }
+        
+        /* Touch-friendly buttons */
+        @media (max-width: 768px) {
+            button {
+                min-height: 44px;
+                min-width: 44px;
+            }
+            .menu-item {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50 min-h-full">
+  <div class="min-h-full"><!-- Header -->
+   <header class="gradient-bg text-white p-4 text-center">
+    <div class="flex items-center justify-center gap-3 mb-2">
+     <div class="w-12 h-12 bg-white rounded-lg border-2 border-white shadow-sm flex items-center justify-center">
+      <svg class="w-8 h-8 text-green-600" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z" /> <path d="M12 16C12 16 8 18 8 22H16C16 18 12 16 12 16Z" /> <path d="M6 10C6 10 4 12 4 16H8C8 12 6 10 6 10Z" /> <path d="M18 10C18 10 20 12 20 16H16C16 12 18 10 18 10Z" />
+      </svg>
+     </div>
+     <h1 class="text-2xl font-bold">สมภพพืชผล</h1>
+    </div>
+    <p class="text-green-100 mt-1">ระบบจัดการรับซื้อไม้เบญจพรณ</p>
+   </header><!-- Main Content -->
+   <main class="p-4 pb-20" id="mainContent"><!-- Page 1: Purchase Form -->
+    <div id="page1" class="page-content">
+     <div class="bg-white rounded-lg card-shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+       <svg class="w-6 h-6 text-green-600 mr-2" fill="currentColor" viewbox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+       </svg> หน้ารับซื้อไม้เบญจพรณ</h2>
+      <form id="purchaseForm" class="space-y-4">
+       <div><label for="date" class="block text-sm font-medium text-gray-700 mb-1">วันเดือนปี</label> <input type="date" id="date" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="licensePlate" class="block text-sm font-medium text-gray-700 mb-1">ทะเบียนรถ</label> <input type="text" id="licensePlate" placeholder="เช่น กข-1234" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="vehicleType" class="block text-sm font-medium text-gray-700 mb-1">ประเภทสินค้า</label> <select id="vehicleType" class="w-full p-3 border border-gray-300 rounded-lg form-input" required> <option value="">เลือกประเภทสินค้า</option> </select>
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div><label for="timeIn" class="block text-sm font-medium text-gray-700 mb-1">รถเข้า</label> <input type="time" id="timeIn" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+        </div>
+        <div><label for="timeOut" class="block text-sm font-medium text-gray-700 mb-1">รถออก</label> <input type="time" id="timeOut" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+        </div>
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div><label for="weightIn" class="block text-sm font-medium text-gray-700 mb-1">น้ำหนักรถเข้า (กก.)</label> <input type="number" id="weightIn" placeholder="0" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+        </div>
+        <div><label for="weightOut" class="block text-sm font-medium text-gray-700 mb-1">น้ำหนักรถออก (กก.)</label> <input type="number" id="weightOut" placeholder="0" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+        </div>
+       </div>
+       <div><label class="block text-sm font-medium text-gray-700 mb-1">น้ำหนักสุทธิ</label>
+        <div class="w-full p-3 bg-gray-100 border border-gray-300 rounded-lg text-gray-700" id="netWeight">
+         0 กก.
+        </div>
+       </div><button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300"> บันทึกข้อมูล </button>
+      </form>
+     </div><!-- Purchase List -->
+     <div class="bg-white rounded-lg card-shadow p-6">
+      <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+       <svg class="w-5 h-5 text-blue-600 mr-2" fill="currentColor" viewbox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /> <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 102 0V3a2 2 0 012 2v1a1 1 0 102 0V3a2 2 0 012 2v13a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm2.5 6a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm2.45 4a2.5 2.5 0 10-4.9 0h4.9zM12 9.5a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1zm1 3a1 1 0 100 2h2a1 1 0 100-2h-2z" clip-rule="evenodd" />
+       </svg> รายการรับซื้อทั้งหมด</h3>
+      <div id="purchaseList" class="space-y-3">
+       <p class="text-gray-500 text-center py-4">ยังไม่มีรายการรับซื้อ</p>
+      </div>
+     </div>
+    </div><!-- Page 2: Delivery -->
+    <div id="page2" class="page-content hidden">
+     <div class="bg-white rounded-lg card-shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="text-green-600 mr-2">🚛</span> หน้านำส่งสินค้า</h2>
+      <form id="deliveryForm" class="space-y-4">
+       <div><label for="deliveryPlate" class="block text-sm font-medium text-gray-700 mb-1">ทะเบียนรถ</label> <input type="text" id="deliveryPlate" placeholder="เช่น กข-1234" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="totalWeight" class="block text-sm font-medium text-gray-700 mb-1">น้ำหนักรวม (กิโลกรัม)</label> <input type="number" id="totalWeight" placeholder="0" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="origin" class="block text-sm font-medium text-gray-700 mb-1">ต้นทาง</label> <input type="text" id="origin" placeholder="สถานที่ต้นทาง" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="destination" class="block text-sm font-medium text-gray-700 mb-1">ปลายทาง</label> <input type="text" id="destination" placeholder="สถานที่ปลายทาง" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div><button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300"> บันทึกการนำส่ง </button>
+      </form>
+     </div><!-- Delivery List -->
+     <div class="bg-white rounded-lg card-shadow p-6">
+      <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center"><span class="text-purple-600 mr-2">📋</span> รายการนำส่งทั้งหมด</h3>
+      <div id="deliveryList" class="space-y-3">
+       <p class="text-gray-500 text-center py-4">ยังไม่มีรายการนำส่ง</p>
+      </div>
+     </div>
+    </div><!-- Page 3: Daily Summary -->
+    <div id="page3" class="page-content hidden"><!-- Summary Cards -->
+     <div class="bg-white rounded-lg card-shadow p-4 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="text-green-600 mr-2">📊</span> รายงานประจำวัน</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+       <div class="bg-green-50 p-3 rounded-lg border border-green-200 text-center">
+        <h3 class="font-medium text-green-800 text-sm">น้ำหนักรวม</h3>
+        <p class="text-xl font-bold text-green-600" id="remaining">0 กก.</p>
+       </div>
+       <div class="bg-blue-50 p-3 rounded-lg border border-blue-200 text-center">
+        <h3 class="font-medium text-blue-800 text-sm">จำนวนรถ</h3>
+        <p class="text-xl font-bold text-blue-600" id="vehicleCount">0 คัน</p>
+       </div>
+       <div class="bg-purple-50 p-3 rounded-lg border border-purple-200 text-center">
+        <h3 class="font-medium text-purple-800 text-sm">ยอดชำระ</h3>
+        <p class="text-xl font-bold text-purple-600" id="todayPaymentTotal">0 บาท</p>
+       </div>
+       <div class="bg-orange-50 p-3 rounded-lg border border-orange-200 text-center">
+        <h3 class="font-medium text-orange-800 text-sm">ประเภทสินค้า</h3>
+        <p class="text-xl font-bold text-orange-600" id="usedProductTypesToday">0 ประเภท</p>
+       </div>
+      </div>
+     </div><!-- Product Type Statistics -->
+     <div class="bg-white rounded-lg card-shadow p-4 mb-4">
+      <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center"><span class="text-blue-600 mr-2">📦</span> สถิติประเภทสินค้า</h3>
+      <div id="productTypeStats" class="space-y-2">
+       <p class="text-gray-500 text-center py-4">ยังไม่มีข้อมูลการใช้ประเภทสินค้า</p>
+      </div>
+     </div><!-- Today's Purchase List -->
+     <div class="bg-white rounded-lg card-shadow p-4">
+      <h3 class="text-lg font-bold text-gray-800 mb-3 flex items-center"><span class="text-green-600 mr-2">📋</span> รายการรับซื้อวันนี้</h3>
+      <div id="todayList" class="space-y-2">
+       <p class="text-gray-500 text-center py-4">ยังไม่มีรายการ</p>
+      </div>
+     </div>
+    </div><!-- Page 4: Product Types -->
+    <div id="page4" class="page-content hidden">
+     <div class="bg-white rounded-lg card-shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="text-green-600 mr-2">📦</span> จัดการประเภทสินค้า</h2>
+      <form id="vehicleTypeForm" class="space-y-4">
+       <div><label for="vehicleTypeName" class="block text-sm font-medium text-gray-700 mb-1">ชื่อประเภทสินค้า</label> <input type="text" id="vehicleTypeName" placeholder="เช่น ไม้เบญจพรณเกรด A, ไม้เบญจพรณเกรด B" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="vehicleCapacity" class="block text-sm font-medium text-gray-700 mb-1">ราคาต่อกิโลกรัม (บาท)</label> <input type="number" id="vehicleCapacity" placeholder="0" step="0.01" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="vehicleDescription" class="block text-sm font-medium text-gray-700 mb-1">รายละเอียด</label> <textarea id="vehicleDescription" placeholder="รายละเอียดเพิ่มเติม เช่น คุณภาพ, ลักษณะพิเศษ" class="w-full p-3 border border-gray-300 rounded-lg form-input" rows="3"></textarea>
+       </div><button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300"> เพิ่มประเภทสินค้า </button>
+      </form>
+     </div><!-- Product Types List -->
+     <div class="bg-white rounded-lg card-shadow p-6">
+      <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center"><span class="text-blue-600 mr-2">📋</span> รายการประเภทสินค้าทั้งหมด</h3>
+      <div id="vehicleTypesList" class="space-y-3">
+       <p class="text-gray-500 text-center py-4">ยังไม่มีประเภทสินค้า</p>
+      </div>
+     </div>
+    </div><!-- Page 5: Price Management -->
+    <div id="page5" class="page-content hidden">
+     <div class="bg-white rounded-lg card-shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="text-green-600 mr-2">💰</span> จัดการราคา</h2><!-- Current Price Display -->
+      <div class="bg-green-50 p-4 rounded-lg border border-green-200 mb-6">
+       <h3 class="font-semibold text-green-800 mb-3">ราคาปัจจุบัน</h3>
+       <div class="text-center">
+        <div class="text-3xl font-bold text-green-600" id="displayCurrentPrice">
+         ${currentPrice.toLocaleString()} บาท/กก.
+        </div>
+        <p class="text-sm text-gray-600 mt-1">ราคาที่ใช้ในการคำนวณปัจจุบัน</p>
+       </div>
+      </div><!-- Add New Price Form -->
+      <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-6">
+       <h3 class="font-semibold text-blue-800 mb-4 flex items-center"><span class="text-green-600 mr-2">➕</span> เพิ่มราคาใหม่</h3>
+       <form id="priceForm" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div><label for="priceDate" class="block text-sm font-medium text-gray-700 mb-1">วันที่</label> <input type="date" id="priceDate" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+        </div>
+        <div><label for="priceTime" class="block text-sm font-medium text-gray-700 mb-1">เวลา</label> <input type="time" id="priceTime" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+        </div>
+        <div><label for="newPrice" class="block text-sm font-medium text-gray-700 mb-1">ราคาต่อกิโลกรัม (บาท)</label> <input type="number" id="newPrice" step="0.01" placeholder="0.00" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+        </div>
+        <div class="flex items-end"><button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300"> บันทึกราคา </button>
+        </div>
+       </form>
+      </div><!-- Price History List -->
+      <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+       <h3 class="font-semibold text-gray-800 mb-4 flex items-center"><span class="text-purple-600 mr-2">📋</span> ประวัติการเปลี่ยนแปลงราคา</h3>
+       <div id="priceHistoryList" class="space-y-3">
+        <p class="text-gray-500 text-center py-4">ยังไม่มีประวัติการเปลี่ยนแปลงราคา</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Page 6: Payment -->
+    <div id="page6" class="page-content hidden">
+     <div class="bg-white rounded-lg card-shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center"><span class="text-green-600 mr-2">💰</span> หน้าชำระเงิน</h2>
+      <form id="paymentForm" class="space-y-4">
+       <div><label for="paymentPlate" class="block text-sm font-medium text-gray-700 mb-1">ทะเบียนรถ</label> <input type="text" id="paymentPlate" placeholder="เช่น กข-1234" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="paymentWeight" class="block text-sm font-medium text-gray-700 mb-1">น้ำหนักรวม (กิโลกรัม)</label> <input type="number" id="paymentWeight" placeholder="0" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div>
+       <div><label for="paymentAmount" class="block text-sm font-medium text-gray-700 mb-1">จำนวนเงิน (บาท)</label> <input type="number" id="paymentAmount" placeholder="0" class="w-full p-3 border border-gray-300 rounded-lg form-input" required>
+       </div><button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300"> บันทึกการชำระเงิน </button>
+      </form>
+     </div><!-- Payment List -->
+     <div class="bg-white rounded-lg card-shadow p-6">
+      <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center"><span class="text-blue-600 mr-2">📋</span> รายการชำระเงินทั้งหมด</h3>
+      <div id="paymentList" class="space-y-3">
+       <p class="text-gray-500 text-center py-4">ยังไม่มีรายการชำระเงิน</p>
+      </div>
+     </div>
+    </div>
+   </main><!-- Bottom Navigation -->
+   <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-40">
+    <div class="grid grid-cols-6 h-16"><button onclick="showPage(1)" class="menu-item flex flex-col items-center justify-center text-xs active" id="menu1">
+      <svg class="w-5 h-5 mb-1" fill="currentColor" viewbox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+      </svg><span>รับซื้อ</span> </button> <button onclick="showPage(2)" class="menu-item flex flex-col items-center justify-center text-xs" id="menu2">
+      <svg class="w-5 h-5 mb-1" fill="currentColor" viewbox="0 0 20 20"><path d="M8 16.5a1.5 1.5 0 01-3 0V9a1.5 1.5 0 013 0v7.5zM12 4.5a1.5 1.5 0 00-3 0v11a1.5 1.5 0 003 0v-11zM16 7.5a1.5 1.5 0 00-3 0v8a1.5 1.5 0 003 0v-8z" /> <path d="M3 3a1 1 0 000 2h.5l.5 2h9l.5-2H14a1 1 0 100-2H3z" />
+      </svg><span>นำส่ง</span> </button> <button onclick="showPage(3)" class="menu-item flex flex-col items-center justify-center text-xs" id="menu3">
+      <svg class="w-5 h-5 mb-1" fill="currentColor" viewbox="0 0 20 20"><path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z" /> <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z" />
+      </svg><span>รายงาน</span> </button> <button onclick="showPage(4)" class="menu-item flex flex-col items-center justify-center text-xs" id="menu4">
+      <svg class="w-5 h-5 mb-1" fill="currentColor" viewbox="0 0 20 20"><path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z" />
+      </svg><span>ประเภท</span> </button> <button onclick="showPage(5)" class="menu-item flex flex-col items-center justify-center text-xs" id="menu5">
+      <svg class="w-5 h-5 mb-1" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zM14 6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h8zM6 10a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM6 12a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd" />
+      </svg><span>ราคา</span> </button> <button onclick="showPage(6)" class="menu-item flex flex-col items-center justify-center text-xs" id="menu6">
+      <svg class="w-5 h-5 mb-1" fill="currentColor" viewbox="0 0 20 20"><path d="M8 5a1 1 0 100 2h5.586l-1.293 1.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L13.586 5H8zM12 15a1 1 0 100-2H6.414l1.293-1.293a1 1 0 10-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L6.414 15H12z" />
+      </svg><span>ชำระ</span> </button>
+    </div>
+   </nav>
+  </div>
+  <script>
+        // Initialize data storage
+        let purchaseData = JSON.parse(localStorage.getItem('purchaseData')) || [];
+        let deliveryData = JSON.parse(localStorage.getItem('deliveryData')) || [];
+        let vehicleTypesData = JSON.parse(localStorage.getItem('vehicleTypesData')) || [];
+        let priceCategoriesData = JSON.parse(localStorage.getItem('priceCategoriesData')) || [];
+        let currentPrice = parseFloat(localStorage.getItem('currentPrice')) || 0;
+        let paymentData = JSON.parse(localStorage.getItem('paymentData')) || [];
+        let priceHistory = JSON.parse(localStorage.getItem('priceHistory')) || [];
+
+        // No default data initialization - start with empty arrays
+
+        // Set today's date as default
+        document.getElementById('date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('priceDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('priceTime').value = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+        // Update product type dropdown
+        function updateVehicleTypeDropdown() {
+            const vehicleTypeSelect = document.getElementById('vehicleType');
+            vehicleTypeSelect.innerHTML = '<option value="">เลือกประเภทสินค้า</option>';
+            
+            vehicleTypesData.forEach(vehicleType => {
+                const option = document.createElement('option');
+                option.value = vehicleType.id;
+                option.textContent = `${vehicleType.name} (${vehicleType.capacity.toLocaleString()} บาท/กก.)`;
+                vehicleTypeSelect.appendChild(option);
+            });
+        }
+
+
+
+        // Page navigation
+        function showPage(pageNumber) {
+            // Hide all pages
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById(`page${i}`).classList.add('hidden');
+                document.getElementById(`menu${i}`).classList.remove('active');
+            }
+            
+            // Show selected page
+            document.getElementById(`page${pageNumber}`).classList.remove('hidden');
+            document.getElementById(`menu${pageNumber}`).classList.add('active');
+            
+            // Update data displays immediately
+            if (pageNumber === 1) {
+                updatePurchaseList();
+                updateVehicleTypeDropdown();
+            } else if (pageNumber === 2) {
+                updateDeliveryList();
+            } else if (pageNumber === 3) {
+                // Force immediate update of all report data
+                updateSummary();
+                updatePaymentDashboard();
+                updateProductTypeDashboard();
+                updateTodaysList();
+            } else if (pageNumber === 4) {
+                updateVehicleTypesList();
+            } else if (pageNumber === 5) {
+                updatePriceHistoryList();
+                updateCurrentPriceDisplay();
+            } else if (pageNumber === 6) {
+                updatePaymentList();
+            }
+        }
+
+        // Calculate net weight
+        function calculateNetWeight() {
+            const weightIn = parseFloat(document.getElementById('weightIn').value) || 0;
+            const weightOut = parseFloat(document.getElementById('weightOut').value) || 0;
+            const netWeight = weightIn - weightOut;
+            document.getElementById('netWeight').textContent = `${netWeight.toLocaleString()} กก.`;
+            
+            return netWeight;
+        }
+
+        // Add event listeners for weight calculation
+        document.getElementById('weightIn').addEventListener('input', calculateNetWeight);
+        document.getElementById('weightOut').addEventListener('input', calculateNetWeight);
+        document.getElementById('vehicleType').addEventListener('change', calculateNetWeight);
+
+        // Purchase form submission
+        document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const weightIn = parseFloat(document.getElementById('weightIn').value);
+            const weightOut = parseFloat(document.getElementById('weightOut').value);
+            const netWeight = weightIn - weightOut;
+            
+            if (netWeight <= 0) {
+                Swal.fire({
+                    title: 'ข้อผิดพลาด!',
+                    text: 'น้ำหนักสุทธิต้องมากกว่า 0',
+                    icon: 'error',
+                    confirmButtonColor: '#ef4444'
+                });
+                return;
+            }
+            
+            const selectedProductType = vehicleTypesData.find(v => v.id == document.getElementById('vehicleType').value);
+            
+            const formData = {
+                id: Date.now(),
+                date: document.getElementById('date').value,
+                licensePlate: document.getElementById('licensePlate').value,
+                vehicleType: selectedProductType ? selectedProductType.name : '',
+                vehicleCapacity: selectedProductType ? selectedProductType.capacity : 0,
+                pricePerKg: selectedProductType ? selectedProductType.capacity : currentPrice,
+                timeIn: document.getElementById('timeIn').value,
+                timeOut: document.getElementById('timeOut').value,
+                weightIn: weightIn,
+                weightOut: weightOut,
+                netWeight: netWeight,
+                timestamp: new Date().toISOString()
+            };
+            
+            purchaseData.push(formData);
+            localStorage.setItem('purchaseData', JSON.stringify(purchaseData));
+            
+            Swal.fire({
+                title: 'บันทึกสำเร็จ!',
+                text: `บันทึกข้อมูลรับซื้อ ${formData.licensePlate} น้ำหนักสุทธิ ${netWeight.toLocaleString()} กก. เรียบร้อยแล้ว`,
+                icon: 'success',
+                confirmButtonColor: '#10b981'
+            });
+            
+            // Reset form and update list
+            this.reset();
+            document.getElementById('date').value = new Date().toISOString().split('T')[0];
+            calculateNetWeight();
+            updatePurchaseList();
+            
+            // Auto-update report if currently viewing it
+            if (!document.getElementById('page3').classList.contains('hidden')) {
+                updateSummary();
+                updatePaymentDashboard();
+                updateProductTypeDashboard();
+                updateTodaysList();
+            }
+        });
+
+        // Delivery form submission
+        document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                id: Date.now(),
+                licensePlate: document.getElementById('deliveryPlate').value,
+                totalWeight: parseFloat(document.getElementById('totalWeight').value),
+                origin: document.getElementById('origin').value,
+                destination: document.getElementById('destination').value,
+                timestamp: new Date().toISOString(),
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            deliveryData.push(formData);
+            localStorage.setItem('deliveryData', JSON.stringify(deliveryData));
+            
+            Swal.fire({
+                title: 'บันทึกสำเร็จ!',
+                text: `บันทึกการนำส่ง ${formData.licensePlate} เรียบร้อยแล้ว`,
+                icon: 'success',
+                confirmButtonColor: '#10b981'
+            });
+            
+            // Reset form and update list
+            this.reset();
+            updateDeliveryList();
+        });
+
+        // Payment form submission
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                id: Date.now(),
+                licensePlate: document.getElementById('paymentPlate').value,
+                totalWeight: parseFloat(document.getElementById('paymentWeight').value),
+                amount: parseFloat(document.getElementById('paymentAmount').value),
+                timestamp: new Date().toISOString(),
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            paymentData.push(formData);
+            localStorage.setItem('paymentData', JSON.stringify(paymentData));
+            
+            Swal.fire({
+                title: 'บันทึกสำเร็จ!',
+                text: `บันทึกการชำระเงิน ${formData.licensePlate} จำนวน ${formData.amount.toLocaleString()} บาท เรียบร้อยแล้ว`,
+                icon: 'success',
+                confirmButtonColor: '#10b981'
+            });
+            
+            // Reset form and update list
+            this.reset();
+            updatePaymentList();
+            
+            // Auto-update report if currently viewing it
+            if (!document.getElementById('page3').classList.contains('hidden')) {
+                updateSummary();
+                updatePaymentDashboard();
+                updateProductTypeDashboard();
+                updateTodaysList();
+            }
+        });
+
+        // Vehicle Type form submission
+        document.getElementById('vehicleTypeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                id: Date.now(),
+                name: document.getElementById('vehicleTypeName').value,
+                capacity: parseFloat(document.getElementById('vehicleCapacity').value),
+                description: document.getElementById('vehicleDescription').value,
+                timestamp: new Date().toISOString(),
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            vehicleTypesData.push(formData);
+            localStorage.setItem('vehicleTypesData', JSON.stringify(vehicleTypesData));
+            
+            Swal.fire({
+                title: 'เพิ่มประเภทสินค้าสำเร็จ!',
+                text: `เพิ่มประเภทสินค้า ${formData.name} ราคา ${formData.capacity.toLocaleString()} บาท/กก. เรียบร้อยแล้ว`,
+                icon: 'success',
+                confirmButtonColor: '#10b981'
+            });
+            
+            // Reset form and update list
+            this.reset();
+            updateVehicleTypesList();
+            updateVehicleTypeDropdown();
+        });
+
+
+
+        // Price form submission
+        document.getElementById('priceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newPrice = parseFloat(document.getElementById('newPrice').value);
+            
+            const formData = {
+                id: Date.now(),
+                date: document.getElementById('priceDate').value,
+                time: document.getElementById('priceTime').value,
+                price: newPrice,
+                timestamp: new Date().toISOString()
+            };
+            
+            priceHistory.push(formData);
+            currentPrice = newPrice; // Update current price
+            
+            localStorage.setItem('priceHistory', JSON.stringify(priceHistory));
+            localStorage.setItem('currentPrice', currentPrice.toString());
+            
+            Swal.fire({
+                title: 'บันทึกราคาสำเร็จ!',
+                text: `บันทึกราคา ${newPrice.toLocaleString()} บาท/กก. เรียบร้อยแล้ว`,
+                icon: 'success',
+                confirmButtonColor: '#10b981'
+            });
+            
+            // Reset form and update displays
+            this.reset();
+            document.getElementById('priceDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('priceTime').value = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            updatePriceHistoryList();
+            updateCurrentPriceDisplay();
+        });
+
+
+
+        // Update purchase list
+        function updatePurchaseList() {
+            const purchaseList = document.getElementById('purchaseList');
+            if (purchaseData.length === 0) {
+                purchaseList.innerHTML = `
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                        <p class="text-gray-500 text-lg">ยังไม่มีรายการรับซื้อ</p>
+                        <p class="text-gray-400 text-sm mt-1">เริ่มต้นโดยกรอกข้อมูลในฟอร์มด้านบน</p>
+                    </div>
+                `;
+            } else {
+                purchaseList.innerHTML = purchaseData.map((item, index) => `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 mb-4">
+                        <!-- Header with Status -->
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 px-4 py-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold text-sm">#${index + 1}</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-bold text-lg">${item.licensePlate}</h3>
+                                        <p class="text-green-100 text-sm">${new Date(item.date).toLocaleDateString('th-TH', { 
+                                            year: 'numeric', 
+                                            month: 'long', 
+                                            day: 'numeric' 
+                                        })}</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-white font-bold text-xl">${(item.netWeight || 0).toLocaleString()}</div>
+                                    <div class="text-green-100 text-sm">กิโลกรัม</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <!-- Product Type -->
+                                ${item.vehicleType ? `
+                                <div class="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                                    <div class="w-10 h-10 bg-orange-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-600">ประเภทสินค้า</p>
+                                        <p class="font-semibold text-orange-700">${item.vehicleType}</p>
+                                        ${item.vehicleCapacity ? `<p class="text-xs text-orange-600">${item.vehicleCapacity.toLocaleString()} บาท/กก.</p>` : ''}
+                                    </div>
+                                </div>
+                                ` : `
+                                <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                                    <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-600">ประเภทสินค้า</p>
+                                        <p class="font-semibold text-gray-500">ไม่ระบุ</p>
+                                    </div>
+                                </div>
+                                `}
+
+                                <!-- Time Info -->
+                                <div class="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-600">เวลาเข้า-ออก</p>
+                                        <p class="font-semibold text-blue-700">${item.timeIn || 'ไม่ระบุ'} - ${item.timeOut || 'ไม่ระบุ'}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Weight Details -->
+                            <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                                <h4 class="text-sm font-medium text-gray-700 mb-2">รายละเอียดน้ำหนัก</h4>
+                                <div class="grid grid-cols-3 gap-3 text-center">
+                                    <div>
+                                        <p class="text-xs text-gray-500">รถเข้า</p>
+                                        <p class="font-bold text-gray-700">${(item.weightIn || 0).toLocaleString()}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-500">รถออก</p>
+                                        <p class="font-bold text-gray-700">${(item.weightOut || 0).toLocaleString()}</p>
+                                    </div>
+                                    <div class="border-l border-gray-300 pl-3">
+                                        <p class="text-xs text-green-600">สุทธิ</p>
+                                        <p class="font-bold text-green-600 text-lg">${(item.netWeight || 0).toLocaleString()}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-2">
+                                <button onclick="editPurchase(${item.id})" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                    </svg>
+                                    แก้ไข
+                                </button>
+                                <button onclick="deletePurchase(${item.id})" class="flex-1 bg-red-500 hover:bg-red-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    ลบ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update delivery list
+        function updateDeliveryList() {
+            const deliveryList = document.getElementById('deliveryList');
+            if (deliveryData.length === 0) {
+                deliveryList.innerHTML = `
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 16.5a1.5 1.5 0 01-3 0V9a1.5 1.5 0 013 0v7.5zM12 4.5a1.5 1.5 0 00-3 0v11a1.5 1.5 0 003 0v-11zM16 7.5a1.5 1.5 0 00-3 0v8a1.5 1.5 0 003 0v-8z"/>
+                        </svg>
+                        <p class="text-gray-500 text-lg">ยังไม่มีรายการนำส่ง</p>
+                        <p class="text-gray-400 text-sm mt-1">เริ่มต้นโดยกรอกข้อมูลในฟอร์มด้านบน</p>
+                    </div>
+                `;
+            } else {
+                deliveryList.innerHTML = deliveryData.map((item, index) => `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 mb-4">
+                        <!-- Header -->
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold text-sm">#${index + 1}</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-bold text-lg">${item.licensePlate}</h3>
+                                        <p class="text-blue-100 text-sm">${new Date(item.date).toLocaleDateString('th-TH', { 
+                                            year: 'numeric', 
+                                            month: 'long', 
+                                            day: 'numeric' 
+                                        })}</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-white font-bold text-xl">${item.totalWeight.toLocaleString()}</div>
+                                    <div class="text-blue-100 text-sm">กิโลกรัม</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-4">
+                            <!-- Route Information -->
+                            <div class="mb-4">
+                                <div class="flex items-center gap-4">
+                                    <!-- Origin -->
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                            <span class="text-sm text-gray-600 font-medium">ต้นทาง</span>
+                                        </div>
+                                        <div class="bg-green-50 p-3 rounded-lg border border-green-200">
+                                            <p class="font-semibold text-green-700">${item.origin}</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Arrow -->
+                                    <div class="flex-shrink-0 px-2">
+                                        <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Destination -->
+                                    <div class="flex-1">
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                            <span class="text-sm text-gray-600 font-medium">ปลายทาง</span>
+                                        </div>
+                                        <div class="bg-red-50 p-3 rounded-lg border border-red-200">
+                                            <p class="font-semibold text-red-700">${item.destination}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Weight Summary -->
+                            <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                                        </svg>
+                                        <span class="text-sm font-medium text-gray-700">น้ำหนักรวมที่นำส่ง</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-lg font-bold text-blue-600">${item.totalWeight.toLocaleString()}</span>
+                                        <span class="text-sm text-gray-600 ml-1">กก.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-2">
+                                <button onclick="editDelivery(${item.id})" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                    </svg>
+                                    แก้ไข
+                                </button>
+                                <button onclick="deleteDelivery(${item.id})" class="flex-1 bg-red-500 hover:bg-red-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    ลบ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update payment list
+        function updatePaymentList() {
+            const paymentList = document.getElementById('paymentList');
+            if (paymentData.length === 0) {
+                paymentList.innerHTML = `
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 5a1 1 0 100 2h5.586l-1.293 1.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L13.586 5H8zM12 15a1 1 0 100-2H6.414l1.293-1.293a1 1 0 10-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L6.414 15H12z"/>
+                        </svg>
+                        <p class="text-gray-500 text-lg">ยังไม่มีรายการชำระเงิน</p>
+                        <p class="text-gray-400 text-sm mt-1">เริ่มต้นโดยกรอกข้อมูลในฟอร์มด้านบน</p>
+                    </div>
+                `;
+            } else {
+                paymentList.innerHTML = paymentData.map((item, index) => `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 mb-4">
+                        <!-- Header -->
+                        <div class="bg-gradient-to-r from-purple-500 to-purple-600 px-4 py-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold text-sm">#${index + 1}</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-bold text-lg">${item.licensePlate}</h3>
+                                        <p class="text-purple-100 text-sm">${new Date(item.date).toLocaleDateString('th-TH', { 
+                                            year: 'numeric', 
+                                            month: 'long', 
+                                            day: 'numeric' 
+                                        })}</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-white font-bold text-xl">${item.amount.toLocaleString()}</div>
+                                    <div class="text-purple-100 text-sm">บาท</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-4">
+                            <!-- Payment Details -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <!-- Weight Info -->
+                                <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">น้ำหนักรวม</p>
+                                            <p class="font-bold text-blue-700 text-lg">${item.totalWeight.toLocaleString()}</p>
+                                            <p class="text-xs text-blue-600">กิโลกรัม</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Amount Info -->
+                                <div class="bg-green-50 rounded-lg p-4 border border-green-200">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zM14 6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h8zM6 10a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM6 12a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-600">จำนวนเงิน</p>
+                                            <p class="font-bold text-green-700 text-lg">${item.amount.toLocaleString()}</p>
+                                            <p class="text-xs text-green-600">บาท</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rate Calculation -->
+                            <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-sm text-gray-600">อัตราต่อกิโลกรัม:</span>
+                                    </div>
+                                    <span class="font-bold text-gray-800">${item.totalWeight > 0 ? (item.amount / item.totalWeight).toFixed(2) : '0.00'} บาท/กก.</span>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-2">
+                                <button onclick="editPayment(${item.id})" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                    </svg>
+                                    แก้ไข
+                                </button>
+                                <button onclick="deletePayment(${item.id})" class="flex-1 bg-red-500 hover:bg-red-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    ลบ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update product types list
+        function updateVehicleTypesList() {
+            const vehicleTypesList = document.getElementById('vehicleTypesList');
+            if (vehicleTypesData.length === 0) {
+                vehicleTypesList.innerHTML = `
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M7 3a1 1 0 000 2h6a1 1 0 100-2H7zM4 7a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1zM2 11a2 2 0 012-2h12a2 2 0 012 2v4a2 2 0 01-2 2H4a2 2 0 01-2-2v-4z"/>
+                        </svg>
+                        <p class="text-gray-500 text-lg">ยังไม่มีประเภทสินค้า</p>
+                        <p class="text-gray-400 text-sm mt-1">เริ่มต้นโดยเพิ่มประเภทสินค้าในฟอร์มด้านบน</p>
+                    </div>
+                `;
+            } else {
+                vehicleTypesList.innerHTML = vehicleTypesData.map((item, index) => `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 mb-4">
+                        <!-- Header -->
+                        <div class="bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold text-sm">#${index + 1}</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-bold text-lg">${item.name}</h3>
+                                        <p class="text-orange-100 text-sm">${new Date(item.date).toLocaleDateString('th-TH', { 
+                                            year: 'numeric', 
+                                            month: 'long', 
+                                            day: 'numeric' 
+                                        })}</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-white font-bold text-xl">${item.capacity.toLocaleString()}</div>
+                                    <div class="text-orange-100 text-sm">บาท/กก.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-4">
+                            <!-- Price Information -->
+                            <div class="bg-green-50 rounded-lg p-4 mb-4 border border-green-200">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zM14 6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h8zM6 10a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM6 12a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-semibold text-green-800 text-lg">ราคาต่อหน่วย</h4>
+                                        <p class="text-green-600 text-sm">ราคาที่ใช้ในการคำนวณ</p>
+                                        <div class="mt-2">
+                                            <span class="text-2xl font-bold text-green-700">${item.capacity.toLocaleString()}</span>
+                                            <span class="text-green-600 ml-1">บาท/กิโลกรัม</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            ${item.description ? `
+                            <div class="bg-blue-50 rounded-lg p-4 mb-4 border border-blue-200">
+                                <div class="flex items-start gap-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-blue-800 mb-1">รายละเอียดเพิ่มเติม</h4>
+                                        <p class="text-blue-700 leading-relaxed">${item.description}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            ` : ''}
+
+                            <!-- Stats -->
+                            <div class="bg-gray-50 rounded-lg p-3 mb-4">
+                                <div class="flex items-center justify-between text-sm">
+                                    <div class="flex items-center gap-2">
+                                        <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-gray-600">วันที่เพิ่ม:</span>
+                                    </div>
+                                    <span class="font-medium text-gray-800">${new Date(item.date).toLocaleDateString('th-TH')}</span>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-2">
+                                <button onclick="editVehicleType(${item.id})" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                    </svg>
+                                    แก้ไข
+                                </button>
+                                <button onclick="deleteVehicleType(${item.id})" class="flex-1 bg-red-500 hover:bg-red-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    ลบ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+
+
+        // Update summary
+        function updateSummary() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayPurchases = purchaseData.filter(item => item.date === today);
+            
+            const totalAmount = todayPurchases.reduce((sum, item) => sum + (item.amount || 0), 0);
+            const totalWeight = todayPurchases.reduce((sum, item) => sum + (item.netWeight || item.weight || 0), 0);
+            const vehicleCount = todayPurchases.length;
+            
+            // Calculate payment total from payment data
+            const todayPayments = paymentData.filter(item => item.date === today);
+            const totalPaymentAmount = todayPayments.reduce((sum, item) => sum + item.amount, 0);
+            
+            // Count used product types today
+            const usedTypesToday = new Set(todayPurchases.filter(item => item.vehicleType).map(item => item.vehicleType)).size;
+            
+            document.getElementById('remaining').textContent = `${totalWeight.toLocaleString()} กก.`;
+            document.getElementById('vehicleCount').textContent = `${vehicleCount} คัน`;
+            document.getElementById('todayPaymentTotal').textContent = `${totalPaymentAmount.toLocaleString()} บาท`;
+            document.getElementById('usedProductTypesToday').textContent = `${usedTypesToday} ประเภท`;
+        }
+
+        // Update today's list separately
+        function updateTodaysList() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayPurchases = purchaseData.filter(item => item.date === today);
+            
+            const todayList = document.getElementById('todayList');
+            if (todayPurchases.length === 0) {
+                todayList.innerHTML = '<p class="text-gray-500 text-center py-4">ยังไม่มีรายการ</p>';
+            } else {
+                todayList.innerHTML = todayPurchases.map(item => `
+                    <div class="bg-gray-50 p-3 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-gray-800">${item.licensePlate}</div>
+                                <div class="text-sm text-gray-600">${item.timeIn || 'ไม่ระบุ'} - ${item.timeOut || 'ไม่ระบุ'}</div>
+                                ${item.vehicleType ? `<div class="text-sm text-green-600 font-medium">${item.vehicleType}</div>` : ''}
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-blue-600">${(item.netWeight || 0).toLocaleString()} กก.</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update payment dashboard
+        function updatePaymentDashboard() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayPayments = paymentData.filter(item => item.date === today);
+            
+            const totalPaymentAmount = todayPayments.reduce((sum, item) => sum + item.amount, 0);
+            const totalPaymentWeight = todayPayments.reduce((sum, item) => sum + item.totalWeight, 0);
+            const paymentCount = todayPayments.length;
+            const averageRate = totalPaymentWeight > 0 ? totalPaymentAmount / totalPaymentWeight : 0;
+            
+            document.getElementById('todayPaymentTotal').textContent = `${totalPaymentAmount.toLocaleString()} บาท`;
+            document.getElementById('todayPaymentCount').textContent = `${paymentCount} ครั้ง`;
+            document.getElementById('todayPaymentWeight').textContent = `${totalPaymentWeight.toLocaleString()} กก.`;
+            document.getElementById('averagePaymentRate').textContent = `${averageRate.toFixed(2)} บาท`;
+            
+            // Update today's payment list
+            const todayPaymentList = document.getElementById('todayPaymentList');
+            if (todayPayments.length === 0) {
+                todayPaymentList.innerHTML = '<p class="text-gray-500 text-center py-4">ยังไม่มีการชำระเงินวันนี้</p>';
+            } else {
+                todayPaymentList.innerHTML = todayPayments.map(item => `
+                    <div class="bg-white p-3 rounded border border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="font-medium text-gray-800">${item.licensePlate}</span>
+                                <span class="text-sm text-blue-600 ml-2">${item.totalWeight.toLocaleString()} กก.</span>
+                            </div>
+                            <div class="text-green-600 font-bold">${item.amount.toLocaleString()} บาท</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Update product type dashboard
+        function updateProductTypeDashboard() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayPurchases = purchaseData.filter(item => item.date === today);
+            
+            // Count used product types today
+            const usedTypesToday = new Set(todayPurchases.filter(item => item.vehicleType).map(item => item.vehicleType)).size;
+            
+            document.getElementById('usedProductTypesToday').textContent = `${usedTypesToday} ประเภท`;
+            
+            // Calculate product type statistics
+            const typeStats = {};
+            todayPurchases.forEach(item => {
+                if (item.vehicleType) {
+                    if (!typeStats[item.vehicleType]) {
+                        typeStats[item.vehicleType] = {
+                            count: 0,
+                            totalWeight: 0,
+                            price: item.pricePerKg || item.vehicleCapacity || 0
+                        };
+                    }
+                    typeStats[item.vehicleType].count++;
+                    typeStats[item.vehicleType].totalWeight += item.netWeight || 0;
+                }
+            });
+            
+            // Update product type stats display
+            const productTypeStats = document.getElementById('productTypeStats');
+            if (Object.keys(typeStats).length === 0) {
+                productTypeStats.innerHTML = '<p class="text-gray-500 text-center py-4">ยังไม่มีข้อมูลการใช้ประเภทสินค้า</p>';
+            } else {
+                productTypeStats.innerHTML = Object.entries(typeStats).map(([typeName, stats]) => `
+                    <div class="bg-gray-50 p-3 rounded-lg border border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <div class="font-bold text-gray-800">${typeName}</div>
+                                <div class="text-sm text-green-600 font-medium">${stats.price.toLocaleString()} บาท/กก.</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold text-blue-600">${stats.totalWeight.toLocaleString()} กก.</div>
+                                <div class="text-sm text-gray-600">${stats.count} ครั้ง</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Edit purchase function
+        function editPurchase(id) {
+            const item = purchaseData.find(p => p.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'แก้ไขข้อมูลรับซื้อ',
+                html: `
+                    <div class="text-left space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">วันที่</label>
+                            <input type="date" id="edit_date" value="${item.date}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ทะเบียนรถ</label>
+                            <input type="text" id="edit_plate" value="${item.licensePlate}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ประเภทสินค้า</label>
+                            <select id="edit_vehicleType" class="w-full p-2 border rounded">
+                                <option value="">เลือกประเภทสินค้า</option>
+                                ${vehicleTypesData.map(vt => `<option value="${vt.id}" ${item.vehicleType === vt.name ? 'selected' : ''}>${vt.name} (${vt.capacity.toLocaleString()} บาท/กก.)</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">รถเข้า</label>
+                                <input type="time" id="edit_timeIn" value="${item.timeIn}" class="w-full p-2 border rounded">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">รถออก</label>
+                                <input type="time" id="edit_timeOut" value="${item.timeOut}" class="w-full p-2 border rounded">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">น้ำหนักรถเข้า</label>
+                                <input type="number" id="edit_weightIn" value="${item.weightIn || 0}" class="w-full p-2 border rounded">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">น้ำหนักรถออก</label>
+                                <input type="number" id="edit_weightOut" value="${item.weightOut || 0}" class="w-full p-2 border rounded">
+                            </div>
+                        </div>
+
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'บันทึก',
+                cancelButtonText: 'ยกเลิก',
+                confirmButtonColor: '#10b981',
+                preConfirm: () => {
+                    const weightIn = parseFloat(document.getElementById('edit_weightIn').value);
+                    const weightOut = parseFloat(document.getElementById('edit_weightOut').value);
+                    const netWeight = weightIn - weightOut;
+                    
+                    if (netWeight <= 0) {
+                        Swal.showValidationMessage('น้ำหนักสุทธิต้องมากกว่า 0');
+                        return false;
+                    }
+                    
+                    const selectedVehicleType = vehicleTypesData.find(v => v.id == document.getElementById('edit_vehicleType').value);
+                    
+                    return {
+                        date: document.getElementById('edit_date').value,
+                        licensePlate: document.getElementById('edit_plate').value,
+                        vehicleType: selectedVehicleType ? selectedVehicleType.name : '',
+                        vehicleCapacity: selectedVehicleType ? selectedVehicleType.capacity : 0,
+                        timeIn: document.getElementById('edit_timeIn').value,
+                        timeOut: document.getElementById('edit_timeOut').value,
+                        weightIn: weightIn,
+                        weightOut: weightOut,
+                        netWeight: netWeight
+                    };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const index = purchaseData.findIndex(p => p.id === id);
+                    purchaseData[index] = { ...purchaseData[index], ...result.value };
+                    localStorage.setItem('purchaseData', JSON.stringify(purchaseData));
+                    updatePurchaseList();
+                    
+                    // Auto-update report if currently viewing it
+                    if (!document.getElementById('page3').classList.contains('hidden')) {
+                        updateSummary();
+                        updatePaymentDashboard();
+                        updateProductTypeDashboard();
+                        updateTodaysList();
+                    }
+                    
+                    Swal.fire({
+                        title: 'แก้ไขสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Delete purchase function
+        function deletePurchase(id) {
+            const item = purchaseData.find(p => p.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'ยืนยันการลบ',
+                text: `ต้องการลบข้อมูลรับซื้อ ${item.licensePlate} หรือไม่?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'ลบ',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    purchaseData = purchaseData.filter(p => p.id !== id);
+                    localStorage.setItem('purchaseData', JSON.stringify(purchaseData));
+                    updatePurchaseList();
+                    
+                    // Auto-update report if currently viewing it
+                    if (!document.getElementById('page3').classList.contains('hidden')) {
+                        updateSummary();
+                        updatePaymentDashboard();
+                        updateProductTypeDashboard();
+                        updateTodaysList();
+                    }
+                    
+                    Swal.fire({
+                        title: 'ลบสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Edit delivery function
+        function editDelivery(id) {
+            const item = deliveryData.find(d => d.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'แก้ไขข้อมูลนำส่ง',
+                html: `
+                    <div class="text-left space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ทะเบียนรถ</label>
+                            <input type="text" id="edit_delivery_plate" value="${item.licensePlate}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">น้ำหนักรวม</label>
+                            <input type="number" id="edit_delivery_weight" value="${item.totalWeight}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ต้นทาง</label>
+                            <input type="text" id="edit_delivery_origin" value="${item.origin}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ปลายทาง</label>
+                            <input type="text" id="edit_delivery_destination" value="${item.destination}" class="w-full p-2 border rounded">
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'บันทึก',
+                cancelButtonText: 'ยกเลิก',
+                confirmButtonColor: '#10b981',
+                preConfirm: () => {
+                    return {
+                        licensePlate: document.getElementById('edit_delivery_plate').value,
+                        totalWeight: parseFloat(document.getElementById('edit_delivery_weight').value),
+                        origin: document.getElementById('edit_delivery_origin').value,
+                        destination: document.getElementById('edit_delivery_destination').value
+                    };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const index = deliveryData.findIndex(d => d.id === id);
+                    deliveryData[index] = { ...deliveryData[index], ...result.value };
+                    localStorage.setItem('deliveryData', JSON.stringify(deliveryData));
+                    updateDeliveryList();
+                    
+                    Swal.fire({
+                        title: 'แก้ไขสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Delete delivery function
+        function deleteDelivery(id) {
+            const item = deliveryData.find(d => d.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'ยืนยันการลบ',
+                text: `ต้องการลบข้อมูลนำส่ง ${item.licensePlate} หรือไม่?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'ลบ',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deliveryData = deliveryData.filter(d => d.id !== id);
+                    localStorage.setItem('deliveryData', JSON.stringify(deliveryData));
+                    updateDeliveryList();
+                    
+                    Swal.fire({
+                        title: 'ลบสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Edit vehicle type function
+        function editVehicleType(id) {
+            const item = vehicleTypesData.find(v => v.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'แก้ไขประเภทสินค้า',
+                html: `
+                    <div class="text-left space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ชื่อประเภทสินค้า</label>
+                            <input type="text" id="edit_vehicle_name" value="${item.name}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ราคาต่อกิโลกรัม (บาท)</label>
+                            <input type="number" id="edit_vehicle_capacity" value="${item.capacity}" step="0.01" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">รายละเอียด</label>
+                            <textarea id="edit_vehicle_description" class="w-full p-2 border rounded" rows="3">${item.description || ''}</textarea>
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'บันทึก',
+                cancelButtonText: 'ยกเลิก',
+                confirmButtonColor: '#10b981',
+                preConfirm: () => {
+                    const name = document.getElementById('edit_vehicle_name').value;
+                    const capacity = parseFloat(document.getElementById('edit_vehicle_capacity').value);
+                    
+                    if (!name.trim()) {
+                        Swal.showValidationMessage('กรุณาใส่ชื่อประเภทสินค้า');
+                        return false;
+                    }
+                    
+                    if (capacity <= 0) {
+                        Swal.showValidationMessage('ราคาต้องมากกว่า 0');
+                        return false;
+                    }
+                    
+                    return {
+                        name: name,
+                        capacity: capacity,
+                        description: document.getElementById('edit_vehicle_description').value
+                    };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const index = vehicleTypesData.findIndex(v => v.id === id);
+                    vehicleTypesData[index] = { ...vehicleTypesData[index], ...result.value };
+                    localStorage.setItem('vehicleTypesData', JSON.stringify(vehicleTypesData));
+                    updateVehicleTypesList();
+                    
+                    Swal.fire({
+                        title: 'แก้ไขสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Delete vehicle type function
+        function deleteVehicleType(id) {
+            const item = vehicleTypesData.find(v => v.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'ยืนยันการลบ',
+                text: `ต้องการลบประเภทสินค้า ${item.name} หรือไม่?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'ลบ',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    vehicleTypesData = vehicleTypesData.filter(v => v.id !== id);
+                    localStorage.setItem('vehicleTypesData', JSON.stringify(vehicleTypesData));
+                    updateVehicleTypesList();
+                    
+                    Swal.fire({
+                        title: 'ลบสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Update current price display
+        function updateCurrentPriceDisplay() {
+            document.getElementById('displayCurrentPrice').textContent = `${currentPrice.toLocaleString()} บาท/กก.`;
+        }
+
+        // Update price history list
+        function updatePriceHistoryList() {
+            const priceHistoryList = document.getElementById('priceHistoryList');
+            if (priceHistory.length === 0) {
+                priceHistoryList.innerHTML = `
+                    <div class="text-center py-8">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zM14 6a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2h8zM6 10a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zM6 12a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        <p class="text-gray-500 text-lg">ยังไม่มีประวัติการเปลี่ยนแปลงราคา</p>
+                        <p class="text-gray-400 text-sm mt-1">เริ่มต้นโดยเพิ่มราคาใหม่ในฟอร์มด้านบน</p>
+                    </div>
+                `;
+            } else {
+                // Sort by timestamp descending (newest first)
+                const sortedHistory = [...priceHistory].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                
+                priceHistoryList.innerHTML = sortedHistory.map((item, index) => `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200 mb-4">
+                        <!-- Header -->
+                        <div class="bg-gradient-to-r from-green-500 to-green-600 px-4 py-3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                        <span class="text-white font-bold text-sm">#${index + 1}</span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-white font-bold text-lg">${item.price.toLocaleString()} บาท/กก.</h3>
+                                        <p class="text-green-100 text-sm">${new Date(item.date).toLocaleDateString('th-TH', { 
+                                            year: 'numeric', 
+                                            month: 'long', 
+                                            day: 'numeric' 
+                                        })} เวลา ${item.time}</p>
+                                    </div>
+                                </div>
+                                ${index === 0 ? `
+                                <div class="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold">
+                                    ราคาปัจจุบัน
+                                </div>
+                                ` : `
+                                <div class="bg-white bg-opacity-20 text-green-100 px-3 py-1 rounded-full text-xs font-medium">
+                                    ประวัติ
+                                </div>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="p-4">
+                            <!-- Price Details -->
+                            <div class="bg-green-50 rounded-lg p-4 mb-4 border border-green-200">
+                                <div class="text-center">
+                                    <div class="text-3xl font-bold text-green-600 mb-2">${item.price.toLocaleString()}</div>
+                                    <div class="text-green-700 font-medium">บาทต่อกิโลกรัม</div>
+                                    ${index === 0 ? `
+                                    <div class="mt-3 inline-flex items-center gap-2 bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                        ใช้งานอยู่
+                                    </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Time Information -->
+                            <div class="bg-blue-50 rounded-lg p-3 mb-4 border border-blue-200">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-gray-600">เวลาที่บันทึก</p>
+                                        <p class="font-semibold text-blue-700">${new Date(item.date).toLocaleDateString('th-TH')} เวลา ${item.time}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex gap-2">
+                                <button onclick="editPrice(${item.id})" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                                    </svg>
+                                    แก้ไข
+                                </button>
+                                <button onclick="deletePrice(${item.id})" class="flex-1 bg-red-500 hover:bg-red-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium min-h-[44px] transition-all duration-200 flex items-center justify-center gap-2 hover:shadow-md">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    ลบ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+
+
+        // Edit price function
+        function editPrice(id) {
+            const item = priceHistory.find(p => p.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'แก้ไขราคา',
+                html: `
+                    <div class="text-left space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ราคาต่อกิโลกรัม (บาท)</label>
+                            <input type="number" id="edit_price" value="${item.price}" class="w-full p-2 border rounded" step="0.01">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">วันที่</label>
+                            <input type="date" id="edit_price_date" value="${item.date}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">เวลา</label>
+                            <input type="time" id="edit_price_time" value="${item.time}" class="w-full p-2 border rounded">
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'บันทึก',
+                cancelButtonText: 'ยกเลิก',
+                confirmButtonColor: '#10b981',
+                preConfirm: () => {
+                    const price = parseFloat(document.getElementById('edit_price').value);
+                    const date = document.getElementById('edit_price_date').value;
+                    const time = document.getElementById('edit_price_time').value;
+                    
+                    if (price <= 0) {
+                        Swal.showValidationMessage('ราคาต้องมากกว่า 0');
+                        return false;
+                    }
+                    
+                    return { price, date, time };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const index = priceHistory.findIndex(p => p.id === id);
+                    const isCurrentPrice = priceHistory.length > 0 && 
+                        priceHistory.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0].id === id;
+                    
+                    priceHistory[index] = { 
+                        ...priceHistory[index], 
+                        price: result.value.price,
+                        date: result.value.date,
+                        time: result.value.time
+                    };
+                    
+                    // Update current price if this is the latest price
+                    if (isCurrentPrice) {
+                        currentPrice = result.value.price;
+                        localStorage.setItem('currentPrice', currentPrice.toString());
+                        updateCurrentPriceDisplay();
+                    }
+                    
+                    localStorage.setItem('priceHistory', JSON.stringify(priceHistory));
+                    updatePriceHistoryList();
+                    
+                    Swal.fire({
+                        title: 'แก้ไขสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Delete price function
+        function deletePrice(id) {
+            const item = priceHistory.find(p => p.id === id);
+            if (!item) return;
+
+            const isCurrentPrice = priceHistory.length > 0 && 
+                priceHistory.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0].id === id;
+
+            let warningText = `ต้องการลบราคา ${item.price.toLocaleString()} บาท/กก. วันที่ ${item.date} เวลา ${item.time} หรือไม่?`;
+            
+            if (priceHistory.length === 1) {
+                warningText += '\n\n⚠️ นี่คือราคาสุดท้าย หากลบแล้วจะใช้ราคาเริ่มต้น 0 บาท/กก.';
+            } else if (isCurrentPrice) {
+                warningText += '\n\n⚠️ นี่คือราคาปัจจุบัน หากลบแล้วจะใช้ราคาล่าสุดที่เหลือแทน';
+            }
+
+            Swal.fire({
+                title: 'ยืนยันการลบ',
+                text: warningText,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'ลบ',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    priceHistory = priceHistory.filter(p => p.id !== id);
+                    
+                    // Update current price
+                    if (priceHistory.length > 0) {
+                        const latestPrice = priceHistory.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
+                        currentPrice = latestPrice.price;
+                    } else {
+                        // Reset to default price if no history left
+                        currentPrice = 0;
+                    }
+                    
+                    localStorage.setItem('currentPrice', currentPrice.toString());
+                    localStorage.setItem('priceHistory', JSON.stringify(priceHistory));
+                    updateCurrentPriceDisplay();
+                    updatePriceHistoryList();
+                    
+                    Swal.fire({
+                        title: 'ลบสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+
+
+
+
+
+
+        // Edit payment function
+        function editPayment(id) {
+            const item = paymentData.find(p => p.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'แก้ไขข้อมูลชำระเงิน',
+                html: `
+                    <div class="text-left space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">ทะเบียนรถ</label>
+                            <input type="text" id="edit_payment_plate" value="${item.licensePlate}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">น้ำหนักรวม (กิโลกรัม)</label>
+                            <input type="number" id="edit_payment_weight" value="${item.totalWeight}" class="w-full p-2 border rounded">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">จำนวนเงิน (บาท)</label>
+                            <input type="number" id="edit_payment_amount" value="${item.amount}" class="w-full p-2 border rounded">
+                        </div>
+                    </div>
+                `,
+                showCancelButton: true,
+                confirmButtonText: 'บันทึก',
+                cancelButtonText: 'ยกเลิก',
+                confirmButtonColor: '#10b981',
+                preConfirm: () => {
+                    const licensePlate = document.getElementById('edit_payment_plate').value;
+                    const totalWeight = parseFloat(document.getElementById('edit_payment_weight').value);
+                    const amount = parseFloat(document.getElementById('edit_payment_amount').value);
+                    
+                    if (!licensePlate.trim()) {
+                        Swal.showValidationMessage('กรุณาใส่ทะเบียนรถ');
+                        return false;
+                    }
+                    
+                    if (totalWeight <= 0) {
+                        Swal.showValidationMessage('น้ำหนักต้องมากกว่า 0');
+                        return false;
+                    }
+                    
+                    if (amount <= 0) {
+                        Swal.showValidationMessage('จำนวนเงินต้องมากกว่า 0');
+                        return false;
+                    }
+                    
+                    return { licensePlate, totalWeight, amount };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const index = paymentData.findIndex(p => p.id === id);
+                    paymentData[index] = { ...paymentData[index], ...result.value };
+                    localStorage.setItem('paymentData', JSON.stringify(paymentData));
+                    updatePaymentList();
+                    
+                    // Auto-update report if currently viewing it
+                    if (!document.getElementById('page3').classList.contains('hidden')) {
+                        updateSummary();
+                        updatePaymentDashboard();
+                        updateProductTypeDashboard();
+                        updateTodaysList();
+                    }
+                    
+                    Swal.fire({
+                        title: 'แก้ไขสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Delete payment function
+        function deletePayment(id) {
+            const item = paymentData.find(p => p.id === id);
+            if (!item) return;
+
+            Swal.fire({
+                title: 'ยืนยันการลบ',
+                text: `ต้องการลบข้อมูลชำระเงิน ${item.licensePlate} จำนวน ${item.amount.toLocaleString()} บาท หรือไม่?`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'ลบ',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    paymentData = paymentData.filter(p => p.id !== id);
+                    localStorage.setItem('paymentData', JSON.stringify(paymentData));
+                    updatePaymentList();
+                    
+                    // Auto-update report if currently viewing it
+                    if (!document.getElementById('page3').classList.contains('hidden')) {
+                        updateSummary();
+                        updatePaymentDashboard();
+                        updateProductTypeDashboard();
+                        updateTodaysList();
+                    }
+                    
+                    Swal.fire({
+                        title: 'ลบสำเร็จ!',
+                        icon: 'success',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Initialize data displays on load
+        updatePurchaseList();
+        updateDeliveryList();
+        updateSummary();
+        updateVehicleTypesList();
+        updateVehicleTypeDropdown();
+        updatePriceHistoryList();
+        updateCurrentPriceDisplay();
+        updatePaymentList();
+        calculateNetWeight(); // Initialize calculation display
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99585ab045707329',t:'MTc2MTYzMjcwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
